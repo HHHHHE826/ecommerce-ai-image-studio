@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Studio · AI 电商美工（多平台）</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🛍️</div>
+      <div>
+        <div class="brand-title">Image Studio</div>
+        <div class="brand-sub">一张产品图，自动出全套电商素材 · 12 平台</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <select id="projectSelect" class="select" title="切换项目"></select>
+      <button id="newProjectBtn" class="btn btn-ghost" title="新建项目">＋ 新项目</button>
+      <button id="settingsBtn" class="btn btn-ghost" title="设置 AI 接口">⚙ 设置</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="side-label">工作流程</div>
+      <nav class="steps">
+        <button class="step active" data-step="upload"><span class="step-num">1</span><span class="step-text"><b>上传产品图</b><small>只需一张，干净越好</small></span></button>
+        <button class="step" data-step="studio"><span class="step-num">2</span><span class="step-text"><b>做图工作台</b><small>选图、生成、点图改都在这里</small></span></button>
+        <button class="step" data-step="video"><span class="step-num">3</span><span class="step-text"><b>进阶：视频</b><small>生成平台购物视频</small></span></button>
+      </nav>
+      <div class="side-label" style="margin-top:26px">省 token 小贴士</div>
+      <div class="tip-card">
+        <p><b>① 只发主图</b><br>所有生成默认只带一张锁定的主图，不带历史图。</p>
+        <p><b>② 短指令</b><br>修改时只说"换成什么"，不说一大段。</p>
+        <p><b>③ 文字本地叠</b><br>AI 只画留白底图，数字和文案由平台画上去，又准又省。</p>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- STEP 1 ---------------------------------------------------------- -->
+      <section class="panel active" id="panel-upload">
+        <div class="panel-head">
+          <div>
+            <h1>第 1 步 · 上传你的产品图</h1>
+            <p class="muted">一张正面、光线均匀、背景干净的照片就够。平台会自动压缩后再发给 AI，省 token。</p>
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <div class="upload-box" id="dropZone">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="upload-icon">📤</div>
+            <div class="upload-title">把产品图拖到这里，或点击选择</div>
+            <div class="upload-meta">支持 JPG / PNG / WEBP，建议 1000px 以上</div>
+            <div id="compressInfo" class="compress-info"></div>
+          </div>
+          <div class="preview-box">
+            <div class="box-title">当前产品图</div>
+            <div id="sourcePreview" class="preview-empty">还没有上传</div>
+            <div id="sourceInfo" class="muted small"></div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <b>隐私说明：</b>图片只保存在你本机 <code>output/</code> 目录，只有你自己配置的 AI 接口会收到它。
+        </div>
+
+        <div class="panel-foot">
+          <button class="btn btn-primary" id="toStudioBtn">下一步：进入做图工作台 →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 ---------------------------------------------------------- -->
+      <section class="panel" id="panel-studio">
+        <div class="panel-head">
+          <div>
+            <h1>第 2 步 · 做图工作台</h1>
+            <p class="muted">上面选图、一键生成；下面直接点图改，不用切换页面。</p>
+          </div>
+          <div class="head-tools">
+            <label class="mini-label">电商平台
+              <select id="platformSelect" class="select"></select>
+            </label>
+            <label class="mini-label" id="marketWrap">目标站点
+              <select id="marketSelect" class="select">
+                <option value="US">美国站</option>
+                <option value="JP">日本站</option>
+                <option value="DE">德国站</option>
+                <option value="UK">英国站</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="context-box">
+          <div class="context-head" id="contextToggle">
+            <span class="context-head-icon">🧠</span>
+            <span class="context-head-text">
+              <b>项目上下文 <span id="contextFilled" class="context-count">0/8 已填</span></b>
+              <small>填了会更准：产品名称、卖点、材质等会自动带进每张图；不填也能用</small>
+            </span>
+            <span class="context-arrow" id="contextArrow">▾</span>
+          </div>
+          <div class="context-body" id="contextBody">
+            <div class="context-grid" id="contextGrid"></div>
+            <div class="context-actions">
+              <button class="btn btn-ghost btn-sm" id="clearContextBtn">清空全部</button>
+              <button class="btn btn-sm" id="saveContextBtn">保存上下文</button>
+              <span class="context-saved" id="contextSaved"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint-box">
+          <label class="field-label">本次辅助提示词 <span class="muted">（可选，填了更精准；只影响这一次生成）</span></label>
+          <textarea id="helperHint" class="textarea" rows="2" placeholder="例如：模特扎低马尾、背景放一盏暖色落地灯、突出腰头松紧带"></textarea>
+          <div class="hint-tools">
+            <button class="btn btn-ghost btn-sm" id="previewPromptBtn">👁 预览实际提示词</button>
+            <span class="muted small">输入内容会放在提示词末尾，AI 对末尾最敏感</span>
+          </div>
+        </div>
+
+        <div class="version-bar">
+          <div class="version-bar-title">输出版本 <span class="muted">（可多选，一次生成两种尺寸）</span></div>
+          <div class="version-options" id="versionOptions"></div>
+        </div>
+
+        <div class="template-toolbar">
+          <button class="btn btn-ghost btn-sm" id="selectAllBtn">全选</button>
+          <button class="btn btn-ghost btn-sm" id="clearAllBtn">清空</button>
+          <span class="toolbar-hint">已选 <b id="selectedCount">0</b> 类 × <b id="versionCount">1</b> 版本 = <b id="totalCount">0</b> 张</span>
+        </div>
+
+        <div class="template-grid" id="templateGrid"></div>
+
+        <div class="advice-box" id="adviceBox"></div>
+
+        <div class="panel-foot">
+          <button class="btn btn-ghost" id="backUploadBtn">← 返回</button>
+          <button class="btn btn-primary" id="generateBtn">✨ 一键生成所选图片</button>
+        </div>
+        <div id="genProgress" class="progress-wrap hidden">
+          <div class="progress-line"><span id="genStatus">准备中…</span><span id="genPercent">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="genFill"></div></div>
+        </div>
+
+        <div class="gallery-head">
+          <div>
+            <h2>生成结果 <span class="muted">· 点任意一张直接修改</span></h2>
+          </div>
+          <div class="head-tools">
+            <span class="qc-summary" id="qcSummary"></span>
+            <button class="btn btn-ghost btn-sm" id="qcAllBtn">✓ 质检全部</button>
+            <button class="btn btn-ghost btn-sm" id="downloadBtn">⬇ 打包下载</button>
+          </div>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </section>
+
+      <!-- STEP 3 ---------------------------------------------------------- -->
+      <section class="panel" id="panel-video">
+        <div class="panel-head">
+          <div>
+            <h1>第 3 步 · 进阶：生成购物视频</h1>
+            <p class="muted">按所选平台的视频规范生成 15 秒短片，比例/时长/格式见下方提醒。切换平台会自动同步。</p>
+          </div>
+        </div>
+
+        <div class="video-layout">
+          <div class="video-form">
+            <label class="field-label">选择要动起来的图片</label>
+            <select id="videoAssetSelect" class="select wide"></select>
+
+            <label class="field-label" style="margin-top:18px">视频类型</label>
+            <div class="video-presets" id="videoPresets"></div>
+
+            <label class="field-label" style="margin-top:18px">补充指令（可选，一句话）</label>
+            <input id="videoInstruction" class="input" placeholder="例如：镜头从远到近，背景换成浅灰">
+
+            <div class="video-spec" id="videoSpecBox"></div>
+
+            <button class="btn btn-primary" id="videoBtn" style="margin-top:18px">🎬 生成视频</button>
+            <div id="videoStatus" class="status-line"></div>
+          </div>
+          <div class="video-preview" id="videoPreview">
+            <div class="preview-empty">视频生成后会显示在这里</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="rules">
+      <div class="rules-title">
+        <span><span id="rulesTitleText">亚马逊规范速查</span> <span id="rulesCustomBadge" class="rules-badge hidden">已自定义</span></span>
+        <button class="rules-edit-btn" id="editRulesBtn" title="修改规范">✎ 修改</button>
+      </div>
+      <div id="rulesBody"></div>
+      <label class="rules-inject" id="rulesInjectWrap">
+        <input type="checkbox" id="rulesInjectToggle">
+        <span>生成时把规范带入提示词 <span class="muted">（默认关·省token）</span></span>
+      </label>
+    </aside>
+  </div>
+</div>
+
+<!-- 提示词预览弹窗 -->
+<div class="modal hidden" id="promptModal">
+  <div class="modal-card" style="width:min(720px,100%)">
+    <div class="modal-head">
+      <h2>实际发给 AI 的提示词</h2>
+      <button class="icon-btn" id="closePromptBtn">✕</button>
+    </div>
+    <div class="modal-body" style="display:block">
+      <p class="muted" id="promptMeta"></p>
+      <pre id="promptText" class="prompt-preview"></pre>
+      <p class="muted small">结构：基础提示词 → 项目上下文 → 本次辅助输入。空白字段不注入，不浪费 token。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 修改弹窗 -->
+<div class="modal hidden" id="editModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="editTitle">修改图片</h2>
+      <button class="icon-btn" id="closeModalBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image">
+        <img id="editImage" alt="">
+        <div class="qc-panel" id="qcPanel"></div>
+      </div>
+      <div class="modal-side">
+        <div class="field-label">当前版本 <span id="versionLabel" class="muted"></span></div>
+        <div class="version-list" id="versionList"></div>
+
+        <div class="field-label" style="margin-top:16px">说说要改什么</div>
+        <textarea id="instructionInput" class="textarea" rows="3" placeholder="例如：把动作换好看一点 / 背景换成厨房 / 改成夜拍直闪风格"></textarea>
+        <div class="quick-chips" id="quickChips">
+          <button class="chip" data-text="换一个更自然的姿势">换姿势</button>
+          <button class="chip" data-text="把背景换成简洁的浅灰摄影棚">换背景</button>
+          <button class="chip" data-text="突出面料纹理和做工细节">突出细节</button>
+          <button class="chip" data-text="改成暖色调，光线更柔和">调光线</button>
+          <button class="chip" data-text="把比例改成 16:9">改横版</button>
+          <button class="chip" data-text="换成夜拍直闪的风格">夜拍风格</button>
+        </div>
+        <div class="field-label" style="margin-top:14px">叠加准确文字（可选，本地绘制不消耗 token）</div>
+        <input id="overlayText" class="input" placeholder="例如：EFFORTLESS EVERYDAY STYLE">
+        <button class="btn btn-ghost btn-sm" id="overlayBtn" style="margin-top:8px">把文字画到图上</button>
+
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="setMasterBtn">设为主图</button>
+          <button class="btn btn-primary" id="reviseBtn">发指令修改</button>
+        </div>
+        <div id="reviseStatus" class="status-line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 规范工作台弹窗 -->
+<div class="modal hidden" id="rulesModal">
+  <div class="modal-card rules-card">
+    <div class="modal-head">
+      <h2>✎ 图片规范工作台</h2>
+      <button class="icon-btn" id="closeRulesBtn">✕</button>
+    </div>
+    <div class="modal-body rules-modal-body">
+      <p class="muted small rules-intro">这里是可编辑的规范速查表。不修改就用官方默认；改完点保存，右侧栏会同步更新，所有项目共用这份规范。</p>
+      <div id="rulesEditor"></div>
+      <button class="btn btn-ghost btn-sm" id="addRuleGroupBtn">+ 添加分组</button>
+      <label class="rules-inject rules-inject-modal">
+        <input type="checkbox" id="rulesInjectModal">
+        <span>生成图片/视频时，把规范作为硬约束带入提示词 <span class="muted">（默认关；规范已固化在模板里，重复带会多花 token）</span></span>
+      </label>
+      <div id="rulesEditorFoot" class="field-label" style="margin-top:14px">页脚说明</div>
+      <input id="rulesFootInput" class="input" placeholder="规范来源说明">
+    </div>
+    <div class="modal-actions" style="padding:0 22px 18px">
+      <button class="btn btn-ghost" id="resetRulesBtn">恢复默认</button>
+      <button class="btn btn-primary" id="saveRulesBtn">保存规范</button>
+    </div>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-card settings-card">
+    <div class="modal-head">
+      <h2>AI 接口设置</h2>
+      <button class="icon-btn" id="closeSettingsBtn">✕</button>
+    </div>
+    <div class="modal-body settings-body">
+      <p class="muted">支持任何 OpenAI 兼容的图像接口。密钥只保存在本机 <code>config/settings.json</code>，不会出现在网页里。</p>
+
+      <div class="settings-group">
+        <h3>图像接口</h3>
+        <label class="field-label">Base URL</label>
+        <input class="input" id="cfgImageBase" placeholder="https://api.openai.com/v1（或智谱/通义/豆包兼容地址）">
+        <label class="field-label">API Key</label>
+        <input class="input" id="cfgImageKey" type="password" placeholder="留空表示保持原值">
+        <label class="field-label">图像模型</label>
+        <input class="input" id="cfgImageModel" placeholder="gpt-image-1">
+        <label class="field-label">生成方式</label>
+        <select class="select wide" id="cfgImageMode">
+          <option value="edit">编辑模式（带产品图，推荐）</option>
+          <option value="generate">纯文生图（不推荐，产品会变形）</option>
+        </select>
+      </div>
+
+      <div class="settings-group">
+        <h3>视频接口（进阶）</h3>
+        <label class="field-label">Base URL</label>
+        <input class="input" id="cfgVideoBase" placeholder="https://api.openai.com/v1">
+        <label class="field-label">API Key</label>
+        <input class="input" id="cfgVideoKey" type="password" placeholder="留空表示保持原值">
+        <label class="field-label">视频模型</label>
+        <input class="input" id="cfgVideoModel" placeholder="sora-2">
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn btn-ghost" id="resetCfgBtn">恢复示例</button>
+        <button class="btn btn-primary" id="saveCfgBtn">保存设置</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/qc.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

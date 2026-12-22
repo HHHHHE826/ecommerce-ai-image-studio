@@ -1,0 +1,22 @@
+{
+  "image": {
+    "baseURL": "https://api.openai.com/v1",
+    "apiKey": "",
+    "model": "gpt-image-1",
+    "mode": "edit",
+    "timeoutMs": 240000
+  },
+  "video": {
+    "baseURL": "https://api.openai.com/v1",
+    "apiKey": "",
+    "model": "sora-2",
+    "timeoutMs": 900000,
+    "seconds": 15,
+    "size": "1280x720"
+  },
+  "ui": {
+    "defaultMarket": "US",
+    "compressLongEdge": 1280,
+    "compressQuality": 0.86
+  }
+}

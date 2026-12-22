@@ -1,0 +1,393 @@
+{
+  "version": 5,
+  "note": "多电商平台提示词库 + 上下文工程。平台差异（主图背景/比例/像素/文字政策/视频）由 platforms 配置驱动；模板平台中立，只给模型最小的高信号 token。",
+  "defaultPlatform": "amazon",
+
+  "platforms": {
+    "amazon": {
+      "name": "亚马逊", "group": "跨境", "tag": "Amazon",
+      "main": "Amazon US MAIN product image. Pure white RGB 255,255,255 background. Exactly one complete product, centered, filling 85-95% of frame, full product visible, never cropped. Professional studio soft lighting, sharp focus, true-to-life colors.",
+      "negative": "No text, no logo, no watermark, no badge, no Amazon marks, no promotional graphics, no extra units, no accessories not included, no mannequin.",
+      "sub": "",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "PC 方图", "ratio": "1:1", "size": "1024x1024", "targetPx": "2000×2000", "desc": "详情页/搜索结果，主图必须用它"},
+        {"id": "v45", "name": "移动竖图", "ratio": "4:5", "size": "1024x1280", "targetPx": "1600×2000", "desc": "手机 App 占屏更大，副图转化更好"}
+      ],
+      "qc": {"white": true, "whiteStrict": true, "fill": 85, "crop": true, "ratio": "1:1", "minPx": 1000, "recPx": 1600},
+      "video": {"ratios": ["16:9", "9:16", "1:1"], "duration": "15–60 秒（购物视频可 1–12 分钟）", "maxMB": 500, "note": "MOV/MP4 ≤1080p；缩略图 <5MB；含照片级 AI 人物需加 contains-synthetic-performer 元数据"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图 MAIN", "dot": "ok", "items": ["纯白背景 RGB 255,255,255（机审色值）", "产品占画面 85–95%，完整不裁切", "无文字/Logo/水印/道具/人台", "建议 2000×2000（≥1000px 可缩放）"]},
+          {"id": "ver", "title": "比例 / 版本", "dot": "blue", "items": ["主图 1:1 方图（成人服装约 3:4）", "副图可 4:5 竖图，移动端更占屏", "主图 1 + 副图最多 8，建议 ≥6 张"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["主图严禁任何文字、Logo、水印、边框", "禁 Amazon/Prime 等标志与徽章", "文字/数字建议本地叠加保证准确"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["MOV/MP4 · ≤1080p · 16:9 或 9:16", "购物视频 1–12 分钟，建议 15–60 秒", "缩略图 JPG/PNG <5MB"]}
+        ],
+        "foot": "规范来源：Amazon Seller Central 商品图片/购物视频指南（2026）。以卖家后台当期提示为准。"
+      }
+    },
+
+    "temu": {
+      "name": "Temu", "group": "跨境", "tag": "Temu",
+      "main": "Temu MAIN product image. Pure white RGB 255,255,255 background (machine-checked, no gray tint or halo). One complete product centered, filling about 85% of frame, fully visible, never cropped. Apparel: flat-lay or hanging on white, no model. Clean studio lighting, true colors.",
+      "negative": "No text, no price, no promo words, no watermark, no store logo, no QR code, no border, no sticker, no promo badge, no collage, no black/white bars, no third-party brand, no celebrity.",
+      "sub": "",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1（非服装）", "ratio": "1:1", "size": "1024x1024", "targetPx": "1600×1600", "desc": "非服装类，≥800px，建议 1600"},
+        {"id": "v34", "name": "竖图 3:4（服装）", "ratio": "3:4", "size": "1024x1365", "targetPx": "1340×1785", "desc": "服装类必须 3:4，平铺/挂拍白底"}
+      ],
+      "qc": {"white": true, "whiteStrict": true, "fill": 60, "crop": true, "ratio": "1:1", "minPx": 800, "recPx": 1600},
+      "video": {"ratios": ["1:1", "3:4", "16:9"], "duration": "15–60 秒", "maxMB": 500, "note": "MP4/MOV；前 5 秒须出主体 + 英文字幕"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["强制纯白 RGB 255（机审色值，偏灰即驳回）", "服装首图平铺/挂拍白底，模特图只能放副图", "主体占画面 ≥50–60%，完整不裁切", "非服装 ≥800px（荐 1600）；服装 ≥1340×1785"]},
+          {"id": "ver", "title": "比例 / 张数", "dot": "blue", "items": ["非服装 1:1；服装 3:4", "最少 3 张，最多 10 张", "单张 ≤2–3MB"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["禁文字/价格/促销词/水印/店铺标识", "禁二维码/边框/贴纸/促销角标/拼接", "禁第三方品牌、明星肖像"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["1:1 / 3:4 / 16:9，建议 ≤60 秒", "MP4/MOV，100–500MB", "前 5 秒出主体 + 英文字幕"]}
+        ],
+        "foot": "规范来源：Temu 开放平台上架文档（2026）。全托管后台以登录后说明为准。"
+      }
+    },
+
+    "shein": {
+      "name": "SHEIN", "group": "跨境", "tag": "SHEIN",
+      "main": "SHEIN MAIN product image. Vertical 3:4 composition. For apparel prefer a real model wearing the product or a clean lifestyle scene (white flat-lay converts worse); for accessories/home use pure white or solid color background. Product centered, filling 70-85%, fully visible. Magazine-style, mobile-first, natural light.",
+      "negative": "No text, no price tag, no watermark, no off-site info, no other-platform logo on the first image. Brand logo only bottom-right within 50x50px. No face close-up for apparel.",
+      "sub": "",
+      "defaultVersion": "v34",
+      "versions": [
+        {"id": "v34", "name": "竖图 3:4（优先）", "ratio": "3:4", "size": "1024x1365", "targetPx": "1340×1785", "desc": "服饰优先竖版，模特/lifestyle 转化更好"},
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "900–2200", "desc": "同一 listing 不可与竖图混用"}
+      ],
+      "qc": {"white": false, "whiteStrict": false, "fill": 70, "crop": true, "ratio": "3:4", "minPx": 900, "recPx": 1340},
+      "video": {"ratios": ["1:1", "3:4"], "duration": "15–60 秒", "maxMB": 100, "note": "MP4/MOV ≥720p；同一 SPU 共用一条"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["服饰偏好真人模特/lifestyle，白底非强制", "配饰/家居需纯白或纯色底", "主体占 70–85%，居中完整", "禁灰底/阴影/边框"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["3:4 竖版优先（1340×1785）", "1:1 区间 900–2200", "同一 listing 比例必须一致，不可混用", "单张 ≤3MB，JPG/PNG"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["首图禁文字/价格标签/水印/站外信息", "品牌 Logo 仅右下角 ≤50×50px", "服饰类禁真人面部特写"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["1:1 或 3:4，建议 15–60 秒", "MP4/MOV ≤100MB，≥720p", "需多角度 + 真人上身 + 尺码表"]}
+        ],
+        "foot": "规范来源：SHEIN 开放平台商品图片接口文档 / 卖家中心（2026）。"
+      }
+    },
+
+    "tiktok": {
+      "name": "TikTok Shop", "group": "跨境", "tag": "TikTok",
+      "main": "TikTok Shop MAIN product image. Pure white background, real product front view, centered and fully visible. Square 1:1 safe area (platform crops to square), keep product away from edges. Clean studio lighting, true colors. No text or logos anywhere.",
+      "negative": "No text, no logo, no border, no watermark on any image. Keep product within square safe area, not touching edges.",
+      "sub": "",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "1080×1080", "desc": "会被裁方，构图留安全区"}
+      ],
+      "qc": {"white": true, "whiteStrict": false, "fill": 70, "crop": true, "ratio": "1:1", "minPx": 600, "recPx": 1080},
+      "video": {"ratios": ["9:16", "1:1"], "duration": "15–60 秒", "maxMB": 100, "note": "9:16 1080×1920；美站 listing 视频保守 ≤5MB；AI 内容需标注，不得改变产品本身"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["首图纯白、正面实物", "会被裁成正方形，产品别贴边", "≥600px（UK ≥800），荐 1080–1600", "最多 9 张，建议 ≥5 张"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["1:1 为主（3:4 上传会被裁方）", "单张 ≤10MB", "构图按正方形预留安全区"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["美站所有图片禁文字/Logo/边框/水印", "AI 生成内容需标注且不得改变产品", "禁夸大功效、假专家"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["9:16 为主，1080×1920", "listing 视频 9:16–16:9，保守 ≤5MB", "带货短视频 15–60 秒，产品第 1 秒出镜"]}
+        ],
+        "foot": "规范来源：TikTok Shop 卖家中心 / 上架质量指南（2026）。美站与 UK 口径不同，以后台为准。"
+      }
+    },
+
+    "shopee": {
+      "name": "Shopee 虾皮", "group": "跨境", "tag": "Shopee",
+      "main": "Shopee MAIN product image. Clean white or simple background, product centered filling at least 70%, fully visible. Fashion/beauty/sports categories may use a model or lifestyle scene. Square 1:1, bright clean lighting, true colors.",
+      "negative": "No watermark, no collage, no border, no text (except fashion/beauty/sports lifestyle). Logo only top-left within 10%. No promo words like free shipping or warranty.",
+      "sub": "",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "1024×1024", "desc": "强建议 1:1，非 1:1 会被居中裁"},
+        {"id": "v34", "name": "竖图 3:4（可选）", "ratio": "3:4", "size": "1024x1365", "targetPx": "750×1000", "desc": "部分类目可选竖图"}
+      ],
+      "qc": {"white": true, "whiteStrict": false, "fill": 70, "crop": true, "ratio": "1:1", "minPx": 800, "recPx": 1024},
+      "video": {"ratios": ["1:1"], "duration": "10–60 秒", "maxMB": 30, "note": "1280×1280 MP4 ≤30MB"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["首图纯白或干净背景，主体 ≥70%", "时尚/美妆/运动户外可用模特或场景", "≥800px（最低 500/600），常见 1024", "最多 9 张"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["1:1 强建议，3:4 可选", "非 1:1 会被居中裁切", "单张 ≤2MB，≤3000px"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["禁水印/拼接/边框/文字", "Logo 仅左上角 ≤10%", "禁包邮/保修/发货时效等字样"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["1:1，1280×1280", "10–60 秒（部分 30 秒内）", "MP4 ≤30MB"]}
+        ],
+        "foot": "规范来源：Shopee 卖家中心商品图片规范（2026）。按站点/类目以后台为准。"
+      }
+    },
+
+    "aliexpress": {
+      "name": "速卖通", "group": "跨境", "tag": "AliExpress",
+      "main": "AliExpress white-background MAIN image. Pure white or fully transparent background, one complete product centered, fully visible, square 1:1. No model or extra accessories on the white image. Clean studio lighting, true colors.",
+      "negative": "No text, no brand logo, no watermark, no border, no collage on marketing images. White image: no model or accessories.",
+      "sub": "",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "白底方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "1000×1000", "desc": "白底营销图，≥800px"},
+        {"id": "v34", "name": "场景竖图 3:4", "ratio": "3:4", "size": "1024x1365", "targetPx": "750×1000", "desc": "场景/营销图必传项，纯色或真实场景"}
+      ],
+      "qc": {"white": true, "whiteStrict": false, "fill": 70, "crop": true, "ratio": "1:1", "minPx": 800, "recPx": 1000},
+      "video": {"ratios": ["1:1", "3:4"], "duration": "≤30 秒", "maxMB": 500, "note": "MP4；详情视频另有 ≤15MB 口径"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["白底营销图纯白或透明，≥800px", "场景图纯色/真实场景，3:4 ≥750×1000", "白底图禁模特/配件", "至少 2 张，建议 5 张，主图位最多 6"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["1:1 白底 + 3:4 场景都要", "比例区间 1:1–1:1.3", "单张 ≤5MB，所有图比例一致"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["营销图禁文字/品牌 Logo/水印/边框/拼接", "服装类背景统一白或浅色", "除英文 Logo 外禁尺码/促销文字"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["建议 ≤30 秒", "MP4，单文件 ≤500MB", "1:1 或 3:4"]}
+        ],
+        "foot": "规范来源：AliExpress Rules Center 本地商家发布要求（2026）。"
+      }
+    },
+
+    "ebay": {
+      "name": "eBay", "group": "跨境", "tag": "eBay",
+      "main": "eBay MAIN product image. White or neutral clean background (dark acceptable for glossy/jewelry). One complete product centered, fully visible, square 1:1 or 16:9. Realistic photo, sharp focus, true colors. No added borders or graphics.",
+      "negative": "No added border, no text, no graphics, no marketing info, no watermark.",
+      "sub": "",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "1600×1600", "desc": "推荐 1600，效果最佳"},
+        {"id": "w169", "name": "横版 16:9", "ratio": "16:9", "size": "1536x1024", "targetPx": "1920×1080", "desc": "1:1 或 16:9 效果最好"}
+      ],
+      "qc": {"white": false, "whiteStrict": false, "fill": 0, "crop": false, "ratio": "1:1", "minPx": 500, "recPx": 1600},
+      "video": {"ratios": ["1:1", "16:9"], "duration": "≤60 秒", "maxMB": 150, "note": "MP4/MOV；多变体刊登不支持视频；上传 1080p"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["不强制白底，白色/中性最佳", "光面/珠宝类可用深色背景", "最长边 ≥500，推荐 1600", "至少 1 张，最多 24 张"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["无固定比例，1:1 或 16:9 最佳", "单张 ≤7–12MB", "二手商品主图不能用库存图"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["禁添加边框/文字/图案/营销信息/水印", "自然形成的边（产品放纯色背景前）可以"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["MP4/MOV ≤150MB，建议 ≤60 秒", "上传 1080p，播放 240–720p", "多变体（variations）刊登不支持视频"]}
+        ],
+        "foot": "规范来源：eBay 帮助中心图片/视频政策（2026）。"
+      }
+    },
+
+    "etsy": {
+      "name": "Etsy", "group": "跨境", "tag": "Etsy",
+      "main": "Etsy MAIN product image. No background rule — use a clean, appealing setting that suits the handmade/vintage item. Product clearly visible and centered, square or landscape. Natural warm light, authentic feel, sharp focus.",
+      "negative": "No promo text or external links in video; watermark must not cover the product. No transparent PNG.",
+      "sub": "",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "2000×2000", "desc": "推荐 2000，首图每边 ≥635"},
+        {"id": "w169", "name": "横版（4:3/16:9）", "ratio": "16:9", "size": "1536x1024", "targetPx": "2000×1500", "desc": "首图方形或横向均可"}
+      ],
+      "qc": {"white": false, "whiteStrict": false, "fill": 0, "crop": false, "ratio": "1:1", "minPx": 635, "recPx": 2000},
+      "video": {"ratios": ["1:1", "4:5", "2:1"], "duration": "5–15 秒", "maxMB": 100, "note": "上传后音频被移除，卖点做成字幕；最多 2 条；形状须与首图一致"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["无背景/颜色规定", "首图方形或横向（4:3 常用）", "推荐 2000×2000，每边 ≥635", "最多 20 张照片"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["无强制比例", "透明 PNG 不支持", "过小会掉搜索排名"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["视频内禁促销文字/外链", "水印不得遮挡主商品"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["5–15 秒，最多 2 条", "比例 2:1–1:2，≥500px（荐 1080）", "上传后音频被移除，卖点做成字幕"]}
+        ],
+        "foot": "规范来源：Etsy Help 刊登照片/视频要求（2026）。"
+      }
+    },
+
+    "taobao": {
+      "name": "淘宝/天猫", "group": "国内", "tag": "淘宝天猫",
+      "main": "Taobao/Tmall MAIN product image. Clean white or simple light background, product centered filling 50-60% or more, fully visible, square 1:1. Bright clean e-commerce lighting, true colors. Keep it uncluttered, no heavy text stickers.",
+      "negative": "No heavy text stickers, no collage, no border, no extreme or superlative words. Keep any text within 20% of frame.",
+      "sub": "Sub-images may include short selling-point text (keep within 20% of frame), but no extreme or superlative words.",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "1000×1000", "desc": "主展示位，800 起，荐 1000+（部分 1440）"},
+        {"id": "v34", "name": "竖图 3:4", "ratio": "3:4", "size": "1024x1365", "targetPx": "1440×1920", "desc": "部分类目竖图，移动端"}
+      ],
+      "qc": {"white": true, "whiteStrict": false, "fill": 50, "crop": true, "ratio": "1:1", "minPx": 800, "recPx": 1000},
+      "video": {"ratios": ["1:1", "3:4", "16:9"], "duration": "9–30 秒（最长 60）", "maxMB": 1500, "note": "MP4/MOV/MKV；最多 5 个主图视频"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["首图建议纯白或干净背景", "第 5 张必须纯白底（产品占 70–80%）", "800×800 起，荐 1000+（部分 1440）", "最多 5 张（部分 5+1 白底）"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["主展示位 1:1", "部分类目 3:4 竖图（荐 1440×1920）", "单张建议 ≤500KB，上限约 3MB"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["禁牛皮癣/拼接/边框", "限极限词（最/第一/国家级等）", "文字建议 ≤画面 20%，产品 ≥50–60%"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["1:1 / 3:4 / 16:9", "建议 9–30 秒，最长 60 秒", "MP4/MOV/MKV，单个 ≤1.5GB"]}
+        ],
+        "foot": "规范来源：淘宝规则中心 / 千牛后台（2026）。按类目和版本以最新提示为准。"
+      }
+    },
+
+    "jd": {
+      "name": "京东", "group": "国内", "tag": "京东",
+      "main": "JD MAIN product image. White or clean simple background recommended (JD self-operated requires pure white, product at least 80%). Product centered, fully visible, square 1:1. Professional clean lighting, true colors.",
+      "negative": "No promo text, no watermark, no QR code, no external links. Logo only top-left within 5% of frame.",
+      "sub": "Sub-images may include short selling-point text, but no promo watermarks, QR codes or external links.",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "1200×1200", "desc": "≥800，推荐 1200，最长边 ≤3000"},
+        {"id": "v34", "name": "竖图 3:4", "ratio": "3:4", "size": "1024x1365", "targetPx": "1200×1600", "desc": "部分类目可用竖图"}
+      ],
+      "qc": {"white": false, "whiteStrict": false, "fill": 60, "crop": true, "ratio": "1:1", "minPx": 800, "recPx": 1200},
+      "video": {"ratios": ["1:1", "3:4"], "duration": "15–60 秒", "maxMB": 50, "note": "MP4；商品展示/卖点时长占比 ≥70%，禁纯品牌 TVC"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["不强制首图纯白（自营硬性白底，占 ≥80%）", "POP 建议白底或简洁场景", "≥800×800，推荐 1200×1200", "5–10 张（部分类目 6 起）"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["1:1 为主，3:4 可用", "最长边 ≤3000", "主图单张建议 ≤500KB"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["禁促销文字/水印/二维码/外部链接", "Logo 仅限左上角 ≤画面 5%"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["1:1（也支持 3:4）", "15–60 秒，推荐 30 秒", "MP4 ≤50MB；商品展示占比 ≥70%"]}
+        ],
+        "foot": "规范来源：京东商家后台 / 京麦（2026）。自营与 POP 口径不同，以后台为准。"
+      }
+    },
+
+    "pdd": {
+      "name": "拼多多", "group": "国内", "tag": "拼多多",
+      "main": "Pinduoduo MAIN product image. Pure white or simple clean background, single product centered filling the frame, fully visible, square 1:1 (1280 ideal). Bright clean lighting, true colors. No stickers or collage.",
+      "negative": "No text stickers, no border, no collage, no watermark, no extreme or superlative words.",
+      "sub": "Sub-images may include short selling-point text, but no stickers, collage or extreme words.",
+      "defaultVersion": "sq",
+      "versions": [
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "1280×1280", "desc": "800 起，1280 最优，最低 480"}
+      ],
+      "qc": {"white": true, "whiteStrict": false, "fill": 60, "crop": true, "ratio": "1:1", "minPx": 800, "recPx": 1280},
+      "video": {"ratios": ["1:1", "3:4", "16:9"], "duration": "5–60 秒（推荐 10–30）", "maxMB": 30, "note": "每商品 1 条，MP4/MOV ≤30MB，建议 720P 起"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["主图/轮播建议纯白或简约实景", "活动位（百亿补贴/秒杀）需纯白图", "≥800×800（最低 480），1280 最优", "5–10 张（最多 10）"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["1:1 为主，服装 3:4 可用", "单张 ≤3MB（详情/部分类目 ≤1MB）", "长图 400×600（2:3）用于列表竖图"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["禁牛皮癣/边框/拼接/水印", "禁极限词"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["1:1（支持 3:4/16:9）", "5–60 秒，推荐 10–30 秒", "MP4/MOV ≤30MB，每商品 1 条"]}
+        ],
+        "foot": "规范来源：拼多多商家后台商品发布规范（2026）。活动位另有要求。"
+      }
+    },
+
+    "douyin": {
+      "name": "抖音电商", "group": "国内", "tag": "抖店",
+      "main": "Douyin (抖店) 3:4 MAIN product image. Solid color background that is NOT pure white (light gray or beige), real-shot feel, do NOT cut out the product. Show the full product or a real person using it, vertical 3:4. Natural realistic lighting. No text or watermark.",
+      "negative": "No text, no watermark, no collage, no stickers on the 3:4 main. Logo allowed top-left within 1/10 of frame. Do not use a pure white cut-out background.",
+      "sub": "",
+      "defaultVersion": "v34",
+      "versions": [
+        {"id": "v34", "name": "竖图 3:4（主展示）", "ratio": "3:4", "size": "1024x1365", "targetPx": "750×1000", "desc": "商详/猜你喜欢只展示 3:4，纯色底非纯白"},
+        {"id": "sq", "name": "方图 1:1", "ratio": "1:1", "size": "1024x1024", "targetPx": "800×800", "desc": "首图须实拍，≥600，另传一套"}
+      ],
+      "qc": {"white": false, "whiteStrict": false, "fill": 60, "crop": true, "ratio": "3:4", "minPx": 600, "recPx": 800},
+      "video": {"ratios": ["9:16", "1:1", "3:4"], "duration": "5–60 秒（建议 30 内）", "maxMB": 100, "note": "仅 MP4，≥720p；商品 3 秒内出镜；无第三方水印/二维码"},
+      "rules": {
+        "groups": [
+          {"id": "main", "title": "主图", "dot": "ok", "items": ["3:4 主图：纯色底（非纯白）、禁抠图、真人/全貌实拍", "1:1 首图须实拍，禁水印/无关元素", "1:1 ≥600（荐 800）；3:4 ≥375×500，最佳 750×1000", "1:1 至少 3 张（荐 5），3:4 另传"]},
+          {"id": "ver", "title": "比例 / 尺寸", "dot": "blue", "items": ["1:1 + 3:4 双套并传，3:4 优先展示", "单图 ≤3MB(3:4) / ≤5MB(1:1)", "商详/猜你喜欢只展示 3:4"]},
+          {"id": "text", "title": "文字 / 水印", "dot": "blue", "items": ["3:4 主图禁文字/水印/拼接/牛皮癣", "Logo 可放左上角 ≤主图 1/10", "1:1 首图禁全屏/无关水印"]},
+          {"id": "video", "title": "视频", "dot": "purple", "items": ["9:16 为主，也支持 1:1/3:4", "5–60 秒，建议 30 秒内", "仅 MP4 ≤100MB，≥720p，商品 3 秒内出镜"]}
+        ],
+        "foot": "规范来源：抖音电商学习中心 / 抖店后台（2026）。主图视频比例两份文档口径不一，取交集以后台为准。"
+      }
+    }
+  },
+
+  "defaultRules": {
+    "injectIntoPrompt": false,
+    "note": "兼容字段：平台规范现由 platforms[id].rules 提供。此块仅作亚马逊兜底默认。",
+    "groups": [
+      {"id": "main", "title": "主图 MAIN", "dot": "ok", "items": ["纯白背景 RGB 255,255,255", "产品占画面 85–95%", "完整展示、不裁切、只出现一次", "无文字 / Logo / 水印 / 道具", "建议 2000×2000（≥1000px 可缩放）"]},
+      {"id": "versions", "title": "PC / 移动版本", "dot": "blue", "items": ["PC 详情页：1:1 方图，建议 2000×2000", "手机 App：4:5 竖图，建议 1600×2000", "移动端流量占 60%+，竖图更占屏", "主图只能用 1:1 方图"]},
+      {"id": "pt", "title": "副图 PT", "dot": "blue", "items": ["可展示使用场景、细节、尺寸", "产品必须与主图完全一致", "不同场景要有真实差异", "文字/数字建议本地叠加保证准确"]},
+      {"id": "video", "title": "视频", "dot": "purple", "items": ["MOV / MP4 · ≤ 1080p", "16:9 横版 或 9:16 竖版", "1–12 分钟", "缩略图 JPG/PNG ≤5MB"]}
+    ],
+    "foot": "规范来源：Amazon Seller Central 商品图片指南 / 购物视频指南（2026）"
+  },
+
+  "contextFields": [
+    {"key": "productName", "label": "产品名称", "placeholder": "例如：高腰豹纹阔腿裤", "hint": "让 AI 知道主体是什么", "max": 40},
+    {"key": "category", "label": "品类", "placeholder": "例如：女装 / 家居收纳 / 3C 配件", "hint": "决定场景和构图惯例", "max": 40},
+    {"key": "sellingPoints", "label": "核心卖点", "placeholder": "例如：弹力面料、显瘦、垂坠感", "hint": "用逗号分隔，AI 会据此突出细节", "max": 120},
+    {"key": "material", "label": "材质 / 工艺", "placeholder": "例如：雪纺、双线缝合、金属拉链", "hint": "材质细节图会更准", "max": 100},
+    {"key": "audience", "label": "目标人群", "placeholder": "例如：25-35 岁都市女性", "hint": "影响模特与场景选择", "max": 60},
+    {"key": "tone", "label": "风格 / 语气", "placeholder": "例如：简约高级、日系清新、运动活力", "hint": "整体视觉调性", "max": 60},
+    {"key": "scene", "label": "偏好场景", "placeholder": "例如：通勤办公室、周末咖啡馆、海边度假", "hint": "场景图优先用这些", "max": 100},
+    {"key": "avoid", "label": "禁忌 / 不要出现", "placeholder": "例如：不要出现宠物、不要镜子、不要纯色", "hint": "明确排除项，比堆规则有效", "max": 120}
+  ],
+
+  "contextNote": "只在填了内容时才注入对应分节；全部为空时提示词与旧版一致，保证不填也能用。",
+
+  "contextTemplate": {
+    "blockStart": "<product_context>",
+    "blockEnd": "</product_context>",
+    "lineFormat": "{label}: {value}",
+    "instruction": "Use the product context above as high-priority facts. Do not invent any attribute, accessory, material, character or scene not stated there. Keep the product itself identical to the reference image.",
+    "extraFormat": "Additional user direction (highest priority): {extra}"
+  },
+
+  "promptStructure": {
+    "order": ["base", "context", "extra"],
+    "note": "基础提示词在前，结构化上下文居中，用户本次输入置后（attention anchoring：模型对开头和结尾最敏感）。"
+  },
+
+  "outputVersions": {
+    "pc": {"name": "PC 方图", "ratio": "1:1", "size": "1024x1024", "targetPx": "2000×2000（上传建议）", "desc": "详情页/搜索结果，1:1 正方形，主图必须用它"},
+    "mobile": {"name": "移动竖图", "ratio": "4:5", "size": "1024x1280", "targetPx": "1600×2000（上传建议）", "desc": "手机 App 占屏更大，副图用它转化更好"}
+  },
+
+  "identityGuard": "KEEP the exact same product: silhouette, proportions, color, pattern, materials, all visible details and component count. Do NOT redesign, add, remove or move any detail.",
+  "globalNegative": "No text, no logo, no watermark, no badge, no promotional graphics, no extra units, no accessories not included, no mannequin.",
+
+  "templates": {
+    "main": {
+      "name": "主图", "icon": "⬜",
+      "desc": "按所选平台规范生成首图（背景/占比/比例自动适配）",
+      "ratio": "1:1", "size": "1024x1024", "variantCode": "MAIN",
+      "prompt": "{platformMain} {identityGuard} {globalNegative}"
+    },
+    "scene-home": {
+      "name": "居家场景图", "icon": "🛋️",
+      "desc": "真实居家使用感，产品不变，背景与承托关系可信",
+      "ratio": "1:1", "size": "1024x1024", "variantCode": "PT01",
+      "prompt": "E-commerce listing lifestyle image. Same exact product in a credible real home setting: clean neutral interior, natural daylight, product resting on a real support surface, correct scale and perspective. Premium commercial photography, product clearly visible. {identityGuard} No added text, labels, badges or infographic overlay. {platformSub} {globalNegative}"
+    },
+    "scene-outdoor": {
+      "name": "户外/度假场景图", "icon": "🌴",
+      "desc": "度假、通勤、户外穿搭氛围，产品保持一致",
+      "ratio": "1:1", "size": "1024x1024", "variantCode": "PT02",
+      "prompt": "E-commerce listing lifestyle image. Same exact product in a believable outdoor vacation setting: warm natural sunlight, realistic environment, correct scale and perspective, product in genuine use. Premium commercial photography, product clearly visible. {identityGuard} No added text, labels, badges or infographic overlay. {platformSub} {globalNegative}"
+    },
+    "detail": {
+      "name": "材质细节图", "icon": "🔍",
+      "desc": "放大面料、做工、纹理，展示质感",
+      "ratio": "1:1", "size": "1024x1024", "variantCode": "PT03",
+      "prompt": "E-commerce listing material detail image. Same exact product, informative close-up showing real material texture, stitching and craftsmanship. Clean soft background, macro precision, sharp textures, natural color. {identityGuard} No text, no labels, no callouts. {globalNegative}"
+    },
+    "benefit": {
+      "name": "卖点信息图（留白版）", "icon": "✍️",
+      "desc": "AI 只画干净底图并预留文字区，文字由平台本地精确叠加",
+      "ratio": "1:1", "size": "1024x1024", "variantCode": "PT04",
+      "prompt": "E-commerce listing infographic BASE image. Same exact product with clean studio scene. Reserve generous empty, uncluttered zones on one side for short text labels and simple icons to be added later. Simple, premium e-commerce layout, clear visual hierarchy, plenty of negative space. {identityGuard} Do NOT render any text or letters — leave the zones completely blank. {globalNegative}"
+    },
+    "size": {
+      "name": "尺寸/规格图（留白版）", "icon": "📏",
+      "desc": "正视构图 + 标注留白，尺寸数字本地叠加保证准确",
+      "ratio": "1:1", "size": "1024x1024", "variantCode": "PT05",
+      "prompt": "E-commerce listing size specification BASE image. Same exact product, straight-on orthographic view, centered with wide clean margins around it for dimension lines and labels to be added later. Neutral light background, crisp edges, true proportions. {identityGuard} Do NOT render any numbers, units or text — leave margins blank. {globalNegative}"
+    },
+    "colors": {
+      "name": "颜色/款式合辑图", "icon": "🎨",
+      "desc": "同款不同色排版；在修改框里说明颜色和排列方式",
+      "ratio": "1:1", "size": "1024x1024", "variantCode": "PT06",
+      "prompt": "E-commerce listing variant collection image. Show the same product design in several color options, neatly arranged in a clean grid on a light neutral background. Preserve the exact same shape, pattern and every detail across all color versions; change color only. Consistent studio lighting. No text, no swatch labels. {globalNegative}"
+    },
+    "wide": {
+      "name": "横版 banner / 视频封面", "icon": "🖼️",
+      "desc": "横版，用于详情页 banner、视频封面或广告位",
+      "ratio": "16:9", "size": "1536x1024", "variantCode": "PT07",
+      "prompt": "E-commerce wide banner. Same exact product arranged in a clean horizontal composition with strong negative space on one side for later text. Premium e-commerce visual, soft neutral background, professional lighting. {identityGuard} Do NOT render any text. {globalNegative}"
+    },
+    "night": {
+      "name": "夜拍直闪风格图", "icon": "✨",
+      "desc": "夜景直闪质感，适合潮流/服饰类目",
+      "ratio": "9:16", "size": "1024x1536", "variantCode": "PT08",
+      "prompt": "E-commerce listing lifestyle image with night direct-flash photography style: dark evening urban setting, crisp on-camera flash, slight halo, editorial streetwear mood. Same exact product, realistic scale and perspective. {identityGuard} No added text or badges. {globalNegative}"
+    }
+  },
+
+  "videoPresets": {
+    "overview": {"name": "商品概览（15秒）", "prompt": "E-commerce product overview video. Show the exact same product from the reference image, slowly rotating on a clean background, soft studio lighting, smooth camera move, product fully visible at all times, premium commercial quality. No text, no logos, no music."},
+    "lifestyle": {"name": "使用场景（15秒）", "prompt": "E-commerce lifestyle product video. The exact same product from the reference image in a realistic everyday setting, gentle natural motion, warm daylight, close-to-wide camera movement, product clearly visible, premium commercial quality. No text, no logos, no music."},
+    "unboxing": {"name": "开箱展示（15秒）", "prompt": "E-commerce unboxing video. Reveal the exact same product from the reference image from a simple neutral package, smooth hand movement, clean bright background, product detail shown clearly, premium commercial quality. No text, no logos, no music."},
+    "detail": {"name": "细节特写（15秒）", "prompt": "E-commerce product detail video. Slow macro camera push across the exact same product from the reference image, highlighting real material texture and craftsmanship, soft clean lighting, sharp focus, premium commercial quality. No text, no logos, no music."}
+  },
+
+  "revisionSystem": "E-commerce image revision. Change ONLY what the user asks. Keep everything else — product identity, colors, pattern, shape, details, camera and lighting — exactly as in the reference image. Reply by generating the edited image, not by writing text."
+}
